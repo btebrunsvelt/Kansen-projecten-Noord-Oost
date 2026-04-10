@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prospectanalyse — Bouwactiviteit per gemeente</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f4f0;--card:#fff;--text:#1a1a1a;--muted:#6b6b6b;--light:#a3a3a3;--border:#e5e3dd;--green:#059669;--green-bg:#ecfdf5;--green-t:#065f46;--red:#dc2626;--red-bg:#fef2f2;--red-t:#991b1b;--amber:#d97706;--amber-bg:#fffbeb;--amber-t:#92400e;--blue:#2563eb;--blue-bg:#eff6ff;--blue-t:#1e40af;--purple:#7c3aed;--purple-bg:#f5f3ff;--purple-t:#5b21b6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.page{max-width:1120px;margin:0 auto;padding:2.5rem 2rem}
+h1{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.25rem}
+.sub{font-size:.95rem;color:var(--muted);margin-bottom:2rem}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:2rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.kpi-l{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.kpi-v{font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.kpi-s{font-size:.8rem;color:var(--muted);margin-top:2px}
+.section{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:2rem 0 1rem;font-weight:600}
+.legend-row{display:flex;gap:20px;margin-bottom:1.5rem;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:12px;flex-wrap:wrap;font-size:.82rem}
+.legend-item{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.insight{background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:2rem}
+.insight h3{font-size:.85rem;font-weight:600;color:var(--blue-t);margin-bottom:4px}
+.insight p{font-size:.88rem;color:var(--blue-t);line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.card-head{padding:1.25rem 1.5rem .75rem;display:flex;justify-content:space-between;align-items:center}
+.card-title{font-size:1.1rem;font-weight:700}
+.badge{font-size:.72rem;padding:3px 10px;border-radius:20px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+th{text-align:left;padding:8px 12px;font-size:.7rem;color:var(--light);text-transform:uppercase;letter-spacing:.05em;font-weight:500;border-top:1px solid var(--border);background:#fafaf8;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--border)}
+.name{font-weight:500}
+.num{text-align:center;font-variant-numeric:tabular-nums}
+.score-cell{text-align:center}
+.bar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle}
+.bar-w{background:#2563eb}.bar-r{background:#7c3aed}.bar-d{background:#059669}.bar-i{background:#d97706}
+.bar-track{display:inline-block;width:40px;height:8px;border-radius:4px;background:#eeedea;position:relative;vertical-align:middle}
+.bar-fill{position:absolute;left:0;top:0;height:8px;border-radius:4px}
+.score-badge{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:10px;font-weight:700;min-width:28px;text-align:center}
+.s-top{background:#dcfce7;color:#166534}
+.s-high{background:#dbeafe;color:#1e40af}
+.s-mid{background:#fef3c7;color:#92400e}
+.s-low{background:#f3f2ed;color:#888}
+.notes{font-size:.78rem;color:var(--muted);max-width:320px;line-height:1.4}
+.hl{background:#fafaf8}
+.footer{text-align:center;padding:2rem 0 1rem;font-size:.75rem;color:var(--light)}
+@media(max-width:768px){.kpi-row{grid-template-columns:repeat(2,1fr)}.legend-row{flex-direction:column;gap:8px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Prospectanalyse: bouwactiviteit per gemeente</h1>
+<p class="sub">Onbenaderde gemeentes in Noord- & Oost-Nederland — gescoord op woningbouw, riolering, dijkversterking & infrastructuur</p>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-l">Top prospects</div><div class="kpi-v" style="color:var(--green)">11</div><div class="kpi-s">Score 9+ van 12</div></div>
+  <div class="kpi"><div class="kpi-l">Hoog potentieel</div><div class="kpi-v" style="color:var(--blue)">15</div><div class="kpi-s">Score 7–8</div></div>
+  <div class="kpi"><div class="kpi-l">Midden potentieel</div><div class="kpi-v" style="color:var(--amber)">35</div><div class="kpi-s">Score 5–6</div></div>
+  <div class="kpi"><div class="kpi-l">Totaal prospects</div><div class="kpi-v">92</div><div class="kpi-s">gemeentes in 6 provincies</div></div>
+</div>
+
+<div class="legend-row">
+  <div class="legend-item"><div class="dot" style="background:#2563eb"></div><strong>W</strong> Woningbouw</div>
+  <div class="legend-item"><div class="dot" style="background:#7c3aed"></div><strong>R</strong> Riolering</div>
+  <div class="legend-item"><div class="dot" style="background:#059669"></div><strong>D</strong> Dijkversterking (HWBP)</div>
+  <div class="legend-item"><div class="dot" style="background:#d97706"></div><strong>I</strong> Infrastructuur</div>
+  <div style="margin-left:auto;color:var(--muted);font-size:.78rem;">Score 1 = laag, 2 = gemiddeld, 3 = hoog per categorie. Max = 12.</div>
+</div>
+
+<div class="insight">
+  <h3>Waarom deze gemeentes kansrijk zijn voor bouwkundige opnames & monitoring</h3>
+  <p>Bij al deze werkzaamheden — dijkversterkingen, rioolvervanging, nieuwbouw en infraprojecten — is bouwkundige opname van omliggende bebouwing vaak verplicht of sterk gewenst. Het HWBP alleen al omvat circa 100 projecten in deze regio tot 2050. Daarnaast investeert het Rijk €877M in woningbouw Enschede/Hengelo en bouwt Almere 25.000+ woningen. Elke dijkversterking langs de IJssel, Waal of Vecht raakt tientallen tot honderden omwonenden die recht hebben op een vooropname.</p>
+</div>
+
+<div class="section">Top prospects — score 9+ (direct benaderen)</div>
+<div class="card">
+  <div class="card-head"><span class="card-title">Hoogste bouwactiviteit</span><span class="badge" style="background:var(--green-bg);color:var(--green-t);">11 gemeentes</span></div>
+  <table>
+    <tr><th>Gemeente</th><th>Provincie</th><th style="text-align:right">Inwoners</th><th class="num">W</th><th class="num">R</th><th class="num">D</th><th class="num">I</th><th class="score-cell">Score</th><th>Toelichting</th></tr>
+    <tr class="hl"><td class="name">Nijmegen</td><td>Gelderland</td><td style="text-align:right">190.000</td><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">3</td><td class="score-cell"><span class="score-badge s-top">11</span></td><td class="notes">Waalsprong & NYMA woningbouw. Rioolvervanging stadscentrum. HWBP Waaldijken. A15/Waal infra.</td></tr>
+    <tr class="hl"><td class="name">Almere</td><td>Flevoland</td><td style="text-align:right">220.000</td><td class="num">3</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="score-cell"><span class="score-badge s-top">10</span></td><td class="notes">Almere Pampus: 25.000+ woningen. Nationaal grootschalig woningbouwgebied. Forse infra.</td></tr>
+    <tr class="hl"><td class="name">Enschede</td><td>Overijssel</td><td style="text-align:right">160.000</td><td class="num">3</td><td class="num">3</td><td class="num">1</td><td class="num">3</td><td class="score-cell"><span class="score-badge s-top">10</span></td><td class="notes">Nationaal woningbouwgebied (Rijkssubsidie €877M met Hengelo). Grote rioolvervanging. Infra A35/spoor.</td></tr>
+    <tr class="hl"><td class="name">Eemsdelta</td><td>Groningen</td><td style="text-align:right">45.000</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="score-cell"><span class="score-badge s-top">10</span></td><td class="notes">HWBP Eemshaven dijken. Aardbevingsversterkingsprogramma NCG. Haven/industrie-infra.</td></tr>
+    <tr><td class="name">Emmen</td><td>Drenthe</td><td style="text-align:right">107.000</td><td class="num">3</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-top">9</span></td><td class="notes">Grote rioolvervanging (verouderd stelsel). Woningbouw diverse locaties.</td></tr>
+    <tr><td class="name">Súdwest-Fryslân</td><td>Friesland</td><td style="text-align:right">90.000</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-top">9</span></td><td class="notes">HWBP Wetterskip Fryslân: dijkversterking IJsselmeerkust. Groot oppervlak, veel waterkeringen.</td></tr>
+    <tr><td class="name">Lelystad</td><td>Flevoland</td><td style="text-align:right">83.000</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-top">9</span></td><td class="notes">HWBP: IJsselmeerdijk 17 km versterking gestart 2026. Woningbouw Warande.</td></tr>
+    <tr><td class="name">Hengelo</td><td>Overijssel</td><td style="text-align:right">82.000</td><td class="num">3</td><td class="num">2</td><td class="num">1</td><td class="num">3</td><td class="score-cell"><span class="score-badge s-top">9</span></td><td class="notes">Hart van Zuid gebiedsontwikkeling. Nationaal woningbouwgebied. Veel nieuwbouw.</td></tr>
+    <tr><td class="name">Kampen</td><td>Overijssel</td><td style="text-align:right">55.000</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-top">9</span></td><td class="notes">HWBP: IJsseldijken Kampen. Woningbouw Reeve/Onderdijks.</td></tr>
+    <tr><td class="name">West Betuwe</td><td>Gelderland</td><td style="text-align:right">52.000</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-top">9</span></td><td class="notes">HWBP Rivierenland: grote dijkversterking Waal/Linge. Woningbouw Geldermalsen.</td></tr>
+    <tr><td class="name">Lingewaard</td><td>Gelderland</td><td style="text-align:right">47.000</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-top">9</span></td><td class="notes">HWBP Rivierenland: Waaldijken. Woningbouw Gendt.</td></tr>
+  </table>
+</div>
+
+<div class="section">Hoog potentieel — score 7–8</div>
+<div class="card">
+  <div class="card-head"><span class="card-title">Sterke combinatie van activiteiten</span><span class="badge" style="background:var(--blue-bg);color:var(--blue-t);">15 gemeentes</span></div>
+  <table>
+    <tr><th>Gemeente</th><th>Provincie</th><th style="text-align:right">Inwoners</th><th class="num">W</th><th class="num">R</th><th class="num">D</th><th class="num">I</th><th class="score-cell">Score</th><th>Toelichting</th></tr>
+    <tr><td class="name">Assen</td><td>Drenthe</td><td style="text-align:right">70.000</td><td class="num">2</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-high">8</span></td><td class="notes">PWR 2026-2031: groot riool-vervangingsprogramma. Uitbreiding Kloosterveen (2.600 aansluitingen).</td></tr>
+    <tr><td class="name">Westerkwartier</td><td>Groningen</td><td style="text-align:right">64.000</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-high">8</span></td><td class="notes">HWBP Noorderzijlvest dijkprojecten. Groei door nabijheid Groningen.</td></tr>
+    <tr><td class="name">Harderwijk</td><td>Gelderland</td><td style="text-align:right">49.000</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-high">8</span></td><td class="notes">Waterfront ontwikkeling. HWBP Vallei en Veluwe. Woningbouw.</td></tr>
+    <tr><td class="name">Zutphen</td><td>Gelderland</td><td style="text-align:right">49.000</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-high">8</span></td><td class="notes">HWBP IJsseldijken. Woningbouw De Mars. Rioolvervanging historisch centrum.</td></tr>
+    <tr><td class="name">Het Hogeland</td><td>Groningen</td><td style="text-align:right">48.000</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-high">8</span></td><td class="notes">HWBP kustversterking Waddenzee. Aardbevingsgebied: versterkingsprogramma NCG.</td></tr>
+    <tr><td class="name">Wijchen</td><td>Gelderland</td><td style="text-align:right">41.000</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-high">8</span></td><td class="notes">HWBP Maasdijken. Woningbouw Wijchen-West.</td></tr>
+    <tr><td class="name">Zaltbommel</td><td>Gelderland</td><td style="text-align:right">29.000</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-high">8</span></td><td class="notes">HWBP Rivierenland: Waaldijken. Woningbouw.</td></tr>
+    <tr><td class="name">Doetinchem</td><td>Gelderland</td><td style="text-align:right">59.000</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-high">7</span></td><td class="notes">Woningbouw diverse locaties. Rioolvervanging.</td></tr>
+    <tr><td class="name">Hoogeveen</td><td>Drenthe</td><td style="text-align:right">56.000</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-high">7</span></td><td class="notes">Rioolvervanging binnenstad. Woningbouw Zuid.</td></tr>
+    <tr><td class="name">Smallingerland</td><td>Friesland</td><td style="text-align:right">56.000</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-high">7</span></td><td class="notes">Woningbouw Drachten. Infra A7-zone.</td></tr>
+    <tr><td class="name">Noordoostpolder</td><td>Flevoland</td><td style="text-align:right">48.000</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-high">7</span></td><td class="notes">HWBP IJsselmeerdijk raakt NOP. Woningbouw Emmeloord.</td></tr>
+    <tr><td class="name">Rheden</td><td>Gelderland</td><td style="text-align:right">43.000</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="score-cell"><span class="score-badge s-high">7</span></td><td class="notes">HWBP IJsseldijken. Rioolvervanging.</td></tr>
+    <tr><td class="name">Culemborg</td><td>Gelderland</td><td style="text-align:right">30.000</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-high">7</span></td><td class="notes">HWBP Lekdijken. Woningbouw Parijsch.</td></tr>
+    <tr><td class="name">Buren</td><td>Gelderland</td><td style="text-align:right">28.000</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-high">7</span></td><td class="notes">HWBP Rivierenland: grote dijkopgave Waal/Linge.</td></tr>
+    <tr><td class="name">Maasdriel</td><td>Gelderland</td><td style="text-align:right">25.000</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-high">7</span></td><td class="notes">HWBP Rivierenland: Maasdijken. Groot dijkprogramma.</td></tr>
+  </table>
+</div>
+
+<div class="section">Midden potentieel — score 5–6 (selectie grootste gemeentes)</div>
+<div class="card">
+  <div class="card-head"><span class="card-title">Secundaire targets</span><span class="badge" style="background:var(--amber-bg);color:var(--amber-t);">35 gemeentes, top 15 getoond</span></div>
+  <table>
+    <tr><th>Gemeente</th><th>Provincie</th><th style="text-align:right">Inwoners</th><th class="num">W</th><th class="num">R</th><th class="num">D</th><th class="num">I</th><th class="score-cell">Score</th><th>Toelichting</th></tr>
+    <tr><td class="name">Steenwijkerland</td><td>Overijssel</td><td style="text-align:right">44.000</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">6</span></td><td class="notes">HWBP Vollenhove dijken. Rioolvervanging Steenwijk.</td></tr>
+    <tr><td class="name">Waadhoeke</td><td>Friesland</td><td style="text-align:right">46.000</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">6</span></td><td class="notes">HWBP Waddenzeedijken. Rioolvervanging.</td></tr>
+    <tr><td class="name">Nijkerk</td><td>Gelderland</td><td style="text-align:right">45.000</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">6</span></td><td class="notes">Woningbouw Corlaer. Rioolvervanging.</td></tr>
+    <tr><td class="name">Berkelland</td><td>Gelderland</td><td style="text-align:right">44.000</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">5</span></td><td class="notes">Rioolvervanging diverse kernen.</td></tr>
+    <tr><td class="name">Dronten</td><td>Flevoland</td><td style="text-align:right">42.000</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">5</span></td><td class="notes">Woningbouw Swifterbant en Dronten-Zuid.</td></tr>
+    <tr><td class="name">Oldambt</td><td>Groningen</td><td style="text-align:right">39.000</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">6</span></td><td class="notes">Aardbevingsgebied rand. Rioolvervanging Winschoten.</td></tr>
+    <tr><td class="name">Rijssen-Holten</td><td>Overijssel</td><td style="text-align:right">39.000</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">6</span></td><td class="notes">Woningbouw Opbroek. Rioolwerk.</td></tr>
+    <tr><td class="name">Raalte</td><td>Overijssel</td><td style="text-align:right">38.000</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">6</span></td><td class="notes">Woningbouw De Enk. Rioolvervanging centrum.</td></tr>
+    <tr><td class="name">Coevorden</td><td>Drenthe</td><td style="text-align:right">36.000</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">5</span></td><td class="notes">Herinrichting centrum. Rioolvervanging.</td></tr>
+    <tr><td class="name">Hellendoorn</td><td>Overijssel</td><td style="text-align:right">36.000</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">5</span></td><td class="notes">Rioolvervanging Nijverdal.</td></tr>
+    <tr><td class="name">West Maas en Waal</td><td>Gelderland</td><td style="text-align:right">19.000</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">6</span></td><td class="notes">HWBP: Maas- en Waaldijken. Groot dijkprogramma.</td></tr>
+    <tr><td class="name">Meppel</td><td>Drenthe</td><td style="text-align:right">34.000</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">6</span></td><td class="notes">Woningbouw Nieuwveense Landen. Rioolwerk binnenstad.</td></tr>
+    <tr><td class="name">Stadskanaal</td><td>Groningen</td><td style="text-align:right">32.000</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">5</span></td><td class="notes">Aardbevingsgebied rand. Rioolvervanging.</td></tr>
+    <tr><td class="name">Oldenzaal</td><td>Overijssel</td><td style="text-align:right">32.000</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">6</span></td><td class="notes">Woningbouw diverse locaties. Rioolvervanging binnenstad.</td></tr>
+    <tr><td class="name">Dalfsen</td><td>Overijssel</td><td style="text-align:right">29.000</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="score-cell"><span class="score-badge s-mid">6</span></td><td class="notes">HWBP: Vechtdijken Dalfsen-Zwolle, grote versterking gestart 2026.</td></tr>
+  </table>
+</div>
+
+<div class="insight" style="background:var(--amber-bg);border-color:#fde68a;">
+  <h3 style="color:var(--amber-t)">Aanbevolen aanpak voor het team</h3>
+  <p style="color:var(--amber-t)"><strong>Fase 1 (nu):</strong> Focus op de 11 top-prospects. Bij dijkversterkingsprojecten (HWBP) zijn vooropnames van omliggende bebouwing vaak verplicht — neem contact op met de projectorganisaties van waterschappen WDODelta, Rivierenland, Zuiderzeeland en Wetterskip Fryslân.<br><br>
+  <strong>Fase 2 (Q3 2026):</strong> Benader de 15 hoog-potentieel gemeentes, met name in het Gelderse rivierengebied waar meerdere HWBP-projecten tegelijk lopen.<br><br>
+  <strong>Fase 3 (2027):</strong> Rol uit naar de midden-categorie, met focus op gemeentes waar rioolvervanging gecombineerd wordt met woningbouw.</p>
+</div>
+
+<div class="footer">
+  Bronnen: HWBP Programmavoorstel 2026-2037, CBS gemeentelijke indeling 2026, Rijksoverheid Woondealafspraken, projectenexport 9 april 2026.<br>
+  Scores zijn indicatief op basis van publiek beschikbare informatie over geplande bouwactiviteiten.
+</div>
+
+</div>
+</body>
+</html>
